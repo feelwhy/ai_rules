@@ -18,7 +18,7 @@ The decisions are always-on in `40-paseo-orchestration`. This skill is the launc
 - Tutor — Portuguese study.
 - Code review — checks code, the diff, and tests.
 - Разработчик — writes and edits module code.
-- Планировщик — plans other than an article, a documentation page, or a description.
+- Планировщик — plans other than an article, a documentation page, or a description. A faotools.com ticket fix plan follows `ai_rules_fao` `21-faotools-mcp`.
 - Challenger — looks for problems in a plan or a solution.
 - Advisor — weighs options and looks for a solution.
 2. `create_agent` has no profile argument. Copy `provider/model`, `settings.modeId`, `settings.thinkingOptionId`, and the profile `options` as `settings.features`.

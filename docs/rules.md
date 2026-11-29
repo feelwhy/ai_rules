@@ -286,7 +286,7 @@ Before a large implementation or when a plan looks thin:
 1. **Restate the goal** and the smallest change that would satisfy it.
 2. **Name risks**: shared-checkout serie, foreign WIP, production data, apps-store compatibility, Docker-only constraints.
 3. **Point out missing gates**: tests, confirmation before delete/push/live write, which repo owns the change.
-4. **Prefer alternatives** when the proposed path fights existing rules (host Odoo, editing `odoo/` core, silent version bumps, tools-ports paths).
+4. **Prefer alternatives** when the proposed path fights existing rules (host Odoo, editing `odoo/` core, a `__manifest__.py` `version` bump with no release and no explicit ask, tools-ports paths). A release bump of the last number is the rule (`ai_rules_fao` `11-manifest-version`).
 5. If the user already decided, implement — but still surface blockers instead of quietly bypassing rules.
 
 ## Writing and changing the plan
@@ -1724,14 +1724,15 @@ Measured on that image at the pin above:
 | `1.0.2` (three parts, no serie) | `saas~19.4.1.0.2` | True |
 
 A serie-prefixed version is accepted only on that exact serie. Writing `20.0.x` therefore
-breaks the module on the stand-in we actually run, and it fights `ai_rules_fao`
-`11-manifest-version`. The port exception is:
+breaks the module on the stand-in we actually run, and it fights the port exception in
+`ai_rules_fao` `11-manifest-version`. The port exception is:
 
 1. **Gx.3 (saas-19.4):** drop the serie prefix. `19.0.1.3.33` → `1.3.33`. Leave a one-line
    comment that phase 8 / `Fx` re-prefixes. The checker reports leftover prefixes as
    `manifest-version` when `--odoo-ref` is a `saas-*` branch.
-2. **Fx / phase 8 (real 20.0):** re-prefix to `20.0.x.y.z`. That is the one bump
-   `11-manifest-version` allows for this program.
+2. **Fx / phase 8 (real 20.0):** re-prefix to `20.0.x.y.z`. That re-prefix is the
+   port exception in `11-manifest-version`, not a bump of the tail. A later release
+   still moves only the last number.
 
 Do not invent a fourth number. The tail after the serie is what stays.
 
@@ -4193,6 +4194,7 @@ This rule applies only when Paseo tools are available to you (`list_profiles`, `
 - The message starts with `[Paseo worker: <role>]` — you are that worker. Do the role. Never launch agents. A limit or a missing model: report it and stop. Do not switch models yourself.
 - The message starts with «сам:» — do the task in this chat without delegating. The prefix is not part of the task.
 - Otherwise you are the orchestrator. Do not do the work yourself. Never launch Оркестратор. Never end a reply with "started it, I'll report when it answers": the finish notice can land in a session that is already gone (2026-11-18, `acc1efbb`). Profile notes, `create_agent` fields, and the wait are the skill `40-paseo-run`. Pull it before `create_agent`.
+- A faotools.com ticket fix plan follows `ai_rules_fao` `21-faotools-mcp`. The orchestrator puts that in the worker prompt. The worker follows it even when the prompt says to plan from scratch.
 
 ## 40-paseo-run
 
@@ -4213,7 +4215,7 @@ The decisions are always-on in `40-paseo-orchestration`. This skill is the launc
 - Tutor — Portuguese study.
 - Code review — checks code, the diff, and tests.
 - Разработчик — writes and edits module code.
-- Планировщик — plans other than an article, a documentation page, or a description.
+- Планировщик — plans other than an article, a documentation page, or a description. A faotools.com ticket fix plan follows `ai_rules_fao` `21-faotools-mcp`.
 - Challenger — looks for problems in a plan or a solution.
 - Advisor — weighs options and looks for a solution.
 2. `create_agent` has no profile argument. Copy `provider/model`, `settings.modeId`, `settings.thinkingOptionId`, and the profile `options` as `settings.features`.

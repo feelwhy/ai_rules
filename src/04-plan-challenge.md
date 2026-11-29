@@ -11,7 +11,7 @@ Before a large implementation or when a plan looks thin:
 1. **Restate the goal** and the smallest change that would satisfy it.
 2. **Name risks**: shared-checkout serie, foreign WIP, production data, apps-store compatibility, Docker-only constraints.
 3. **Point out missing gates**: tests, confirmation before delete/push/live write, which repo owns the change.
-4. **Prefer alternatives** when the proposed path fights existing rules (host Odoo, editing `odoo/` core, silent version bumps, tools-ports paths).
+4. **Prefer alternatives** when the proposed path fights existing rules (host Odoo, editing `odoo/` core, a `__manifest__.py` `version` bump with no release and no explicit ask, tools-ports paths). A release bump of the last number is the rule (`ai_rules_fao` `11-manifest-version`).
 5. If the user already decided, implement — but still surface blockers instead of quietly bypassing rules.
 
 ## Writing and changing the plan
