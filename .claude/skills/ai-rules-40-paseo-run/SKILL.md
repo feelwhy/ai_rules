@@ -20,6 +20,7 @@ The decisions are always-on in `40-paseo-orchestration`. This skill is the launc
 - Tutor — Portuguese study.
 - Code review — checks code, the diff, and tests.
 - Разработчик — writes and edits module code.
+- Дизайнер — styles, branding, and how things look. Does not write module code.
 - Планировщик — plans other than an article, a documentation page, or a description. A faotools.com ticket fix plan follows `ai_rules_fao` `21-faotools-mcp`.
 - Challenger — looks for problems in a plan or a solution.
 - Advisor — weighs options and looks for a solution.
