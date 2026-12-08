@@ -4211,6 +4211,7 @@ The decisions are always-on in `40-paseo-orchestration`. This skill is the launc
 - Редактор статей — plans an article, a documentation page, or a description, and checks integrity, structure, and quality. A request to write one, when no plan is given yet, goes here first. Does not write the body and does not translate.
 - Автор статей — writes that content from a plan already given. Does not plan and does not translate.
 - Создатель скриншотов — creates screenshots only when the request explicitly asks for them. The prompt carries the parameters. Does not choose the set and does not write the text.
+- Создатель демо данных — prepares demo data for the demo databases (`ai_rules_fao` `34-demo-data`). Does not translate: that is Переводчик.
 - Support — reads a faotools.com ticket and drafts a reply. Does not post it and does not fix the bug.
 - Tutor — Portuguese study.
 - Code review — checks code, the diff, and tests.
