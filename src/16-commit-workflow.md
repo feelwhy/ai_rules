@@ -34,7 +34,7 @@ push.
 
 1. **Run** the relevant tests **locally in Docker** for every changed module
    (`env-up.sh demo<N>[e] --test <module>`, `support/devops/run_tests.sh`).
-2. **Check** the real output in this chat (command + pass/fail).
+2. **Check** the real output in this chat (command + pass/fail). For a UI change, green tests are not enough: the browser walk of `06-verify-hypotheses` ("UI changes") comes first.
 3. **Fix** failures and **re-run the same local command** until green. Un-runnable →
    stop and ask. Do not push.
 4. **Then** review (B1 / offered B) → commit if needed → push / open the MR.

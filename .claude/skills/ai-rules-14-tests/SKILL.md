@@ -25,3 +25,5 @@ description: Test layout and conventions for Odoo module tests
 # Command Reference
 `../faotools_env/local/env-up.sh demo19 --test <module>`
 (or `demo19e` for enterprise). See `faotools_env/local/README.md`.
+
+Green tests do not finish a UI change: walk it in the browser first (`06-verify-hypotheses`, "UI changes").

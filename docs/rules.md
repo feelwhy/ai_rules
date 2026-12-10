@@ -363,6 +363,20 @@ When a check is genuinely impossible (needs prod, the user's browser, a permissi
 
 If the code contradicts what the request assumes, say so with the evidence instead of implementing on the wrong assumption.
 
+## UI changes: check the end result in the browser (hard rule)
+
+A significant functional change — above all complex JS, or many custom interfaces (forms, dialogs, editors, status buttons, wizards) — is not done until **you** have used the result in a browser on a running stand. Tests, including "312 of 312", do not replace this. It is a condition of development, not a courtesy.
+
+Before handing the work to the owner:
+
+1. Walk **every changed user path** on the stand, as each user / permission set it concerns (admin, internal user, portal, public).
+2. Open **every new or changed** window, dialog, wizard and button, and press it.
+3. Confirm: no empty dialog, no dead button, no console or server error, Discard / Edit / Save and Cancel work, no screen that makes no sense.
+4. Fix what you find, then walk that path again. Do not hand over with a defect list.
+5. The report lists the paths walked, per user, with screenshots.
+
+"I did not check the result in the browser" is a failed handover. Incident: KnowSystem B2, 2026-12-10 — handed over with a Discard that did nothing, an empty Approve dialog, Propose changes forbidden for Website Builder articles, and blocks missing in the website editor.
+
 ## 07-parallel-sessions
 
 _Coordinate parallel chats that share a checkout or database — do not collide_
@@ -645,6 +659,8 @@ _Test layout and conventions for Odoo module tests_
 `../faotools_env/local/env-up.sh demo19 --test <module>`
 (or `demo19e` for enterprise). See `faotools_env/local/README.md`.
 
+Green tests do not finish a UI change: walk it in the browser first (`06-verify-hypotheses`, "UI changes").
+
 ## 15-translations
 
 _Translation and i18n conventions for Odoo modules_
@@ -693,7 +709,7 @@ push.
 
 1. **Run** the relevant tests **locally in Docker** for every changed module
    (`env-up.sh demo<N>[e] --test <module>`, `support/devops/run_tests.sh`).
-2. **Check** the real output in this chat (command + pass/fail).
+2. **Check** the real output in this chat (command + pass/fail). For a UI change, green tests are not enough: the browser walk of `06-verify-hypotheses` ("UI changes") comes first.
 3. **Fix** failures and **re-run the same local command** until green. Un-runnable →
    stop and ask. Do not push.
 4. **Then** review (B1 / offered B) → commit if needed → push / open the MR.
