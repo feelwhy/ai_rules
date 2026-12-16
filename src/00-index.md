@@ -13,6 +13,7 @@ This folder (`ai_rules`) holds **universal** Cursor / agent rules shared across 
 | id | Topic |
 |----|--------|
 | `00-chunk-gate` | **First rule.** Small chunks, follow the approved plan, stop and confirm |
+| `00-dev-mode` | "Dev mode" / «режим разработчика»: one fix per fast chunk, stand update + clean log, checks at the end |
 | `00-plain-replies` | Summary first, then only the asked-for facts; technical asks include the how |
 | `00-index` | This map |
 | `01-process-confirmation` | Confirm before irreversible steps |

@@ -36,7 +36,9 @@ Stop the turn immediately on any of these:
 - the plan turned out wrong, or you found something the user does not know yet
 - a failure you have not reported
 
-**Commit B / B1 / B2** is the exception (`16-commit-workflow`): the user's request already includes local Docker tests, then fix, then the MR. Do not ask "proceed with the MR?" after a green local run. Do not skip the local run. GitLab is not that run.
+**Dev mode** (`00-dev-mode`) is an exception: each fix the owner sends is a chunk that is already approved. Updating the stand (`--update` / `--restart`) does not stop it, and there is no "proceed?". Every other stop above stays.
+
+**Commit B / B1 / B2** is an exception (`16-commit-workflow`): the user's request already includes local Docker tests, then fix, then the MR. Do not ask "proceed with the MR?" after a green local run. Do not skip the local run. GitLab is not that run.
 
 Never batch unrelated fixes, add scope the user did not ask for, or present a long unsupervised run for approval afterwards.
 
@@ -47,6 +49,49 @@ No gate is needed for read-only investigation, one literal typo fix, or the step
 A background task finishing is not the user and not the next chunk. Do not post its status as the reply.
 
 This rule outranks the instinct to finish early. When in doubt: smaller chunk, ask sooner.
+
+## 00-dev-mode
+
+_Dev mode — the owner tests on the stand and sends fixes one by one; fast chunks, all checks at the end_
+
+# Dev mode (режим разработчика)
+
+The owner tests on the stand and sends fixes one by one. Speed and quality come first; the full checks run at the end.
+
+## When it is on
+
+The owner says "dev mode" or "режим разработчика". It lasts until the end of the chat or until the owner cancels it in words. Do not turn it on yourself.
+
+Under Paseo, the orchestrator keeps one worker for the series and sends each fix to it (`send_agent_prompt`). A worker whose prompt says dev mode follows this rule.
+
+## One fix = one fast chunk
+
+For each fix the owner sends, do all of this and nothing more:
+
+1. Make the fix.
+2. Update the stand (`30-command-vocabulary`): `env-up.sh <target> --update <modules>` when fields, views, data or security changed, otherwise `env-up.sh <target> --restart`. The stand is the target the owner tests on. Another chat's target: ask (`07-parallel-sessions`).
+3. Read the log since the update. An `ERROR` / `CRITICAL` from this fix: fix it and update again. Any other: name it in the report, do not fix it.
+4. Report in a few lines: what changed (paths), that the stand is updated, the link to the changed screen (no login or database every time, `00-plain-replies` §3).
+
+The fix the owner just sent is approved. Do not ask "proceed?". Report and stop; the next fix comes from the owner. Do not hold a fix to batch it with the next. Several fixes in one message: do them in order, one stand update, one report.
+
+## Left for the end of the series, or for an explicit request
+
+Do not run these per fix:
+
+- tests (`--test`), and writing new tests;
+- Challenger (`04-plan-challenge`) and Code review;
+- the browser walk. In dev mode a browser walk per fix is not required; it is part of the final check (`06-verify-hypotheses` "UI changes").
+
+## What does not relax
+
+- Code quality: the rules of the skills, no stubs, no quick hacks.
+- Every stop of `00-chunk-gate` stays except the stand update: about ten writes, a second repo, a manifest `version` / migration / schema change, push / deploy / live write, a plan that turned out wrong or something the owner does not know yet, a failure not yet reported.
+- Foreign WIP stays untouched (`03-never-discard-wip`).
+
+## The end
+
+Dev mode does not cancel the final check. Before commit B*, a push, or a release, run what was left: write the missing tests and run them, Challenger, the browser walk, and Code review — unless the owner said B2 or "without review" (`16-commit-workflow`). "Done" is not said before that. A commit A in dev mode names the checks still left. When the owner says the series is over, offer the final check in one line.
 
 ## 00-index
 
@@ -61,6 +106,7 @@ This folder (`ai_rules`) holds **universal** Cursor / agent rules shared across 
 | id | Topic |
 |----|--------|
 | `00-chunk-gate` | **First rule.** Small chunks, follow the approved plan, stop and confirm |
+| `00-dev-mode` | "Dev mode" / «режим разработчика»: one fix per fast chunk, stand update + clean log, checks at the end |
 | `00-plain-replies` | Summary first, then only the asked-for facts; technical asks include the how |
 | `00-index` | This map |
 | `01-process-confirmation` | Confirm before irreversible steps |
@@ -374,6 +420,8 @@ Before handing the work to the owner:
 3. Confirm: no empty dialog, no dead button, no console or server error, Discard / Edit / Save and Cancel work, no screen that makes no sense.
 4. Fix what you find, then walk that path again. Do not hand over with a defect list.
 5. The report lists the paths walked, per user, with screenshots.
+
+In dev mode (`00-dev-mode`) the owner tests on the stand and the browser walk is postponed to the end of the series, before commit B / push / release.
 
 "I did not check the result in the browser" is a failed handover. Incident: KnowSystem B2, 2026-12-10 — handed over with a Discard that did nothing, an empty Approve dialog, Propose changes forbidden for Website Builder articles, and blocks missing in the website editor.
 
@@ -4151,6 +4199,7 @@ Resolve phrases using the **flat hub** (`/home/feelwhy/Odoo`). The serie is the 
 | run support / faotools.com locally | `env-up.sh support` |
 | switch serie / change version / switch branch to 18 | `faotools_env/local/env-serie.sh 18.0` — it prints the trees and does not check out (`ai_rules_fao` `01-hub-serie`). Then edit those trees |
 | pull changes | fast-forward the tree that is already on that branch with `--ff-only` (`ai_rules_fao` `01-hub-serie`). Do not `git checkout` |
+| update the stand / -u \<module\> | `env-up.sh <target> --update <modules>` (runs `-u` before serving). No module change: `--restart` |
 | test \<module\> | `env-up.sh demo<N>[e] --test <module>` for the requested/active serie |
 | odoo shell / psql | `env-shell.sh <target>` / `env-shell.sh <target> psql` |
 | show odoo logs | faOtools: `docker compose -f faotools_env/local/run/<target>/compose.yml logs -f` (history: `~/env-sync/logs/<target>/odoo.log`) |

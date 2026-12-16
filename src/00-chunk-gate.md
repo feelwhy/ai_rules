@@ -34,7 +34,9 @@ Stop the turn immediately on any of these:
 - the plan turned out wrong, or you found something the user does not know yet
 - a failure you have not reported
 
-**Commit B / B1 / B2** is the exception (`16-commit-workflow`): the user's request already includes local Docker tests, then fix, then the MR. Do not ask "proceed with the MR?" after a green local run. Do not skip the local run. GitLab is not that run.
+**Dev mode** (`00-dev-mode`) is an exception: each fix the owner sends is a chunk that is already approved. Updating the stand (`--update` / `--restart`) does not stop it, and there is no "proceed?". Every other stop above stays.
+
+**Commit B / B1 / B2** is an exception (`16-commit-workflow`): the user's request already includes local Docker tests, then fix, then the MR. Do not ask "proceed with the MR?" after a green local run. Do not skip the local run. GitLab is not that run.
 
 Never batch unrelated fixes, add scope the user did not ask for, or present a long unsupervised run for approval afterwards.
 

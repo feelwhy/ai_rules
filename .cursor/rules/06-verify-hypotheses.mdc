@@ -36,4 +36,6 @@ Before handing the work to the owner:
 4. Fix what you find, then walk that path again. Do not hand over with a defect list.
 5. The report lists the paths walked, per user, with screenshots.
 
+In dev mode (`00-dev-mode`) the owner tests on the stand and the browser walk is postponed to the end of the series, before commit B / push / release.
+
 "I did not check the result in the browser" is a failed handover. Incident: KnowSystem B2, 2026-12-10 — handed over with a Discard that did nothing, an empty Approve dialog, Propose changes forbidden for Website Builder articles, and blocks missing in the website editor.
