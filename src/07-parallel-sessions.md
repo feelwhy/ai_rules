@@ -51,7 +51,12 @@ Two chats must not write the same DB at the same time.
 - Do **not** `--fresh`, restore, neutralize, drop, or recreate a DB
   another chat is using.
 - Do **not** `-u` / `-i` / `--test` / shell writes on that target while
-  the other chat is mid-change — wait, or ask which chat owns it.
+  the other chat is mid-change.
+- Do **not** wait for the other chat either. Several stands run at once.
+  Copy the database into your own database and stand, set it up as the
+  task needs, and work there. `env-up.sh --test` runs beside another
+  chat's tests on the same target. In a faOtools workspace the copy is
+  `ai_rules_fao` `20-local-docker`.
 - Live MCP: do not write the same records another chat is editing
   (prepublishment, `module.release`, tickets, website views).
 - If you must continue on the same DB, **sequence**: read the current
