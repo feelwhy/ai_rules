@@ -24,6 +24,10 @@ When a check is genuinely impossible (needs prod, the user's browser, a permissi
 
 If the code contradicts what the request assumes, say so with the evidence instead of implementing on the wrong assumption.
 
+## A fix is verified only at the user's result
+
+Walk the user's whole path to the result they need, not only the step that failed. What was not run is named, never reported as working. Incident 2026-12-27, TZ-2026/10975: an MCP fix was checked up to the OAuth consent page; token, session and record reading were not, and the customer's next step failed.
+
 ## UI changes: check the end result in the browser (hard rule)
 
 A significant functional change — above all complex JS, or many custom interfaces (forms, dialogs, editors, status buttons, wizards) — is not done until **you** have used the result in a browser on a running stand. Tests, including "312 of 312", do not replace this. It is a condition of development, not a courtesy.
